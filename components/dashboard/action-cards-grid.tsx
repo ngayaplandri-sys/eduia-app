@@ -17,13 +17,6 @@ export async function ActionCardsGrid() {
     },
     {
       tone: "primary",
-      icon: Mic,
-      title: t.actionProfesseurTitle,
-      description: t.actionProfesseurBody,
-      cta: { label: t.actionProfesseurCta, href: "/professeur-vocal" },
-    },
-    {
-      tone: "primary",
       icon: FilePenLine,
       title: t.actionGenererTitle,
       description: t.actionGenererBody,
@@ -35,6 +28,14 @@ export async function ActionCardsGrid() {
       title: t.actionCorrigerTitle,
       description: t.actionCorrigerBody,
       cta: { label: t.actionCorrigerCta, href: "/corriger" },
+    },
+    // Professeur vocal en dernier, après les trois outils écrits.
+    {
+      tone: "primary",
+      icon: Mic,
+      title: t.actionProfesseurTitle,
+      description: t.actionProfesseurBody,
+      cta: { label: t.actionProfesseurCta, href: "/professeur-vocal" },
     },
   ];
 
