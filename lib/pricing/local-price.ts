@@ -11,9 +11,9 @@ import { LOCALE_INTL } from "@/lib/i18n/config";
 import type { Locale } from "@/lib/i18n/config";
 
 /**
- * Prix de Premium affiché dans la monnaie de l'élève. Le paiement reste
- * encaissé en FCFA par Maketou (`PLAN_CREDITS.premium.paidFcfa`, frais de
- * paiement compris) : hors zone
+ * Prix de Premium affiché dans la monnaie de l'élève (`PLAN_CREDITS.premium.priceFcfa`).
+ * Le paiement reste encaissé en FCFA par Maketou (`PLAN_CREDITS.premium.paidFcfa`,
+ * frais de paiement compris) : hors zone
  * FCFA, le prix local est un équivalent indicatif (« ≈ »), converti au taux du
  * jour, et le montant réellement prélevé en FCFA est toujours indiqué à côté.
  *
@@ -164,24 +164,25 @@ export interface LocalPricing {
   converted: boolean;
   /** Nom de la monnaie affichée (« livre turque »), si convertie. */
   currencyName: string | null;
-  /** Prix de Premium affiché (« ≈ 1 530 ₺ » ou « 18 000 FCFA »). */
+  /** Prix de Premium affiché (« ≈ 213 ₺ » ou « 2 500 FCFA »). */
   premium: string;
   /** Prix de l'offre gratuite (« 0 ₺ » ou « 0 FCFA »). */
   free: string;
-  /** Montant réellement payé à Maketou, frais compris (« 18 000 FCFA »). */
+  /** Montant réellement payé à Maketou, frais compris (« 2 550 FCFA »). */
   charged: string;
 }
 
 /** Prix des offres pour cet élève (ou ce visiteur), dans sa monnaie. */
 export async function getLocalPricing(locale: Locale, userId: string | null): Promise<LocalPricing> {
-  // Ce que l'élève paie vraiment (prix du produit + frais de la page de paiement).
-  const premiumFcfa = PLAN_CREDITS.premium.paidFcfa;
+  // Prix affiché = prix du produit ; prélevé = prix + frais de la page de paiement.
+  const premiumFcfa = PLAN_CREDITS.premium.priceFcfa;
+  const chargedFcfa = PLAN_CREDITS.premium.paidFcfa;
   const fcfa: LocalPricing = {
     converted: false,
     currencyName: null,
     premium: formatFcfa(premiumFcfa),
     free: formatFcfa(PLAN_CREDITS.free.priceFcfa),
-    charged: formatFcfa(premiumFcfa),
+    charged: formatFcfa(chargedFcfa),
   };
 
   const currency = currencyForCountry(await pricingCountry(userId));

@@ -1,7 +1,7 @@
 # Paiement Maketou — mise en service
 
 EduIA ne propose que **deux offres** : **Gratuit** (0 FCFA, 10 crédits à
-l'inscription) et **Premium** (**18 000 FCFA par mois** frais compris, soit environ 30 $, 500 crédits). Premium
+l'inscription) et **Premium** (**2 500 FCFA par mois**, soit environ 4 $ — 2 550 FCFA avec les frais de la page de paiement —, 500 crédits). Premium
 est encaissé via **Maketou** (Mobile Money et carte). Tout le code est en place ; les étapes
 ci-dessous se font dans les tableaux de bord (Maketou, Vercel). Aucune
 modification de code n'est nécessaire.
@@ -36,12 +36,12 @@ Règles :
 - Maketou prélève **5 % de frais** sur chaque paiement (taux de votre compte).
 - **Prix affiché dans la monnaie de l'élève** (pays déclaré à l'inscription,
   sinon pays de connexion) : hors zone FCFA, c'est un équivalent indicatif
-  (« ≈ 27 € », taux du jour, `lib/pricing/local-price.ts`). Maketou encaisse
-  toujours 18 000 FCFA (frais compris), et ce montant est écrit sous le prix.
+  (« ≈ 3,80 € », taux du jour, `lib/pricing/local-price.ts`). Maketou encaisse
+  toujours 2 550 FCFA (frais compris), et ce montant est écrit sous le prix.
 - **Frais de la page de paiement** : la page Maketou (Moneroo) ajoute 2 % au
-  prix du produit, payés par l'élève. Le produit est donc à **17 650 XAF**
-  pour que l'élève paie **18 003 FCFA** (17 650 × 1,02). EduIA enregistre
-  17 650 (prix du produit) et affiche 18 000.
+  prix du produit, payés par l'élève. Le produit est à **2 500 XAF** et
+  l'élève paie **2 550 FCFA** (2 500 × 1,02). EduIA affiche et enregistre
+  2 500 (prix du produit) ; les 2 % apparaissent sur la page de paiement.
 - **Le prix du produit doit être un multiple de 50** : Moneroo refuse les
   centimes en XAF, et 2 % d'un autre prix en donne (17 647 × 1,02 =
   17 999,94 → erreur `MONEROO_INITIATE_PAYMENT_FAILED`, aucun panier créé).
@@ -55,9 +55,9 @@ seul produit** à prix fixe, en **XAF**, **publié** :
 
 | Produit | Prix (XAF) | Variable d'environnement |
 |---|---|---|
-| EduIA Premium — 1 mois | 17 650 | `MAKETOU_PRODUCT_PREMIUM` |
+| EduIA Premium — 1 mois | 2 500 | `MAKETOU_PRODUCT_PREMIUM` |
 
-Le prix doit être **exactement** 17 650 (`priceFcfa`, enregistré
+Le prix doit être **exactement** 2 500 (`priceFcfa`, enregistré
 à chaque achat). Si vous changez le prix dans `lib/config/credits.ts`,
 changez-le aussi chez Maketou.
 
@@ -137,7 +137,7 @@ dans les 26 dernières heures).
 Il n'existe pas de bac à sable Maketou : chaque paiement est réel.
 
 1. Avec un compte admin, sur la page Premium, utiliser l'**offre de test** si
-   elle est configurée, sinon l'offre Premium (18 000 XAF frais compris).
+   elle est configurée, sinon l'offre Premium (2 550 XAF frais compris).
 2. Sur la page Maketou, vérifier que **le montant affiché est exactement le bon**
    et qu'il n'est pas modifiable.
 3. Payer, revenir sur EduIA : la page doit afficher « Paiement confirmé — accès

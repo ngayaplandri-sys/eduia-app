@@ -23,13 +23,14 @@ export const CREDIT_COSTS: Record<CreditFeature, number> = {
  * et Premium (abonnement d'un mois, payé via Maketou). Source unique des prix
  * affichés et du catalogue de paiement (`lib/maketou/catalog.ts`).
  *
- * Premium = 30 $ par mois, encaissé en FCFA par Maketou :
- *  - `priceFcfa` (17 650) : prix du produit Premium chez Maketou — doit lui
- *    être EXACTEMENT égal ; enregistré à chaque achat et compté dans les
- *    revenus de l'admin ;
- *  - `paidFcfa` (18 000, ≈ 30,20 $ au taux du 23/11/2026) : ce que l'élève
- *    paie réellement, la page de paiement (Moneroo) ajoutant 2 % de frais
- *    (17 650 × 1,02 = 18 003, arrondi à 18 000) — le prix AFFICHÉ aux élèves.
+ * Premium = 2 500 FCFA par mois (≈ 4 $), encaissé en FCFA par Maketou :
+ *  - `priceFcfa` (2 500) : prix du produit Premium chez Maketou — doit lui
+ *    être EXACTEMENT égal ; c'est le prix AFFICHÉ aux élèves, enregistré à
+ *    chaque achat et compté dans les revenus de l'admin ;
+ *  - `paidFcfa` (2 550) : ce que l'élève paie réellement, la page de
+ *    paiement (Moneroo) ajoutant 2 % de frais (2 500 × 1,02) — indiqué comme
+ *    montant « prélevé en FCFA » quand le prix est converti dans une autre
+ *    monnaie, et dans l'admin.
  *    Le prix Maketou doit être un multiple de 50 : avec les 2 %, tout autre
  *    prix donne des centimes que Moneroo refuse en XAF (17 647 × 1,02 =
  *    17 999,94 → aucun panier ne pouvait être créé).
@@ -41,7 +42,7 @@ export const PLAN_CREDITS: {
   premium: { monthly: number; priceFcfa: number; paidFcfa: number };
 } = {
   free: { signupGrant: 10, priceFcfa: 0 },
-  premium: { monthly: 500, priceFcfa: 17_650, paidFcfa: 18_000 },
+  premium: { monthly: 500, priceFcfa: 2_500, paidFcfa: 2_550 },
 };
 
 /**
